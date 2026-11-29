@@ -3,6 +3,7 @@ import { MemoryRouter, Route, Routes } from "react-router-dom";
 import TopBar from "./components/TopBar";
 import UserComments from "./components/UserComments";
 import UserList from "./components/UserList";
+import { resolveApiBaseUrl } from "./lib/fetchModelData";
 
 const originalFetch = global.fetch;
 
@@ -19,6 +20,20 @@ beforeEach(() => {
 
 afterEach(() => {
 	global.fetch = originalFetch;
+});
+
+test.each([
+	["localhost", "http://localhost:8081"],
+	["127.0.0.1", "http://localhost:8081"],
+	["photo-sharing.stackblitz.io", "https://photo-sharing-backend-jo3g.onrender.com"],
+])("selects the API host for %s", (hostname, expectedUrl) => {
+	expect(resolveApiBaseUrl(hostname)).toBe(expectedUrl);
+});
+
+test("uses an explicitly configured API base URL", () => {
+	expect(
+		resolveApiBaseUrl("photo-sharing.stackblitz.io", "https://api.example.com/"),
+	).toBe("https://api.example.com");
 });
 
 test("shows user photo and authored-comment counts in the sidebar", async () => {

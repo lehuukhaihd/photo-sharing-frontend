@@ -4,9 +4,21 @@
  * @param {string} url      The URL to issue the GET request.
  *
  */
-export const API_BASE_URL = (
-	process.env.REACT_APP_API_BASE_URL || "http://localhost:8081"
-).replace(/\/+$/, "");
+export function resolveApiBaseUrl(
+	hostname,
+	configuredApiBaseUrl = process.env.REACT_APP_API_BASE_URL,
+) {
+	const isLocalHost = ["localhost", "127.0.0.1"].includes(hostname);
+	const defaultApiBaseUrl = isLocalHost
+		? "https://photo-sharing-backend-jo3g.onrender.com"
+		: "http://localhost:8081";
+
+	return (configuredApiBaseUrl || defaultApiBaseUrl).replace(/\/+$/, "");
+}
+
+export const API_BASE_URL = resolveApiBaseUrl(
+	typeof window === "undefined" ? "" : window.location.hostname,
+);
 
 async function fetchModel(endpoint, options = {}) {
 	const url = `${API_BASE_URL}${endpoint.startsWith("/") ? endpoint : `/${endpoint}`}`;
