@@ -12,7 +12,7 @@ import {
 	Box,
 	CircularProgress,
 } from "@mui/material";
-import fetchModel from "../../lib/fetchModelData";
+import fetchModel, { API_BASE_URL } from "../../lib/fetchModelData";
 
 function UserPhotos() {
 	const { userId } = useParams();
@@ -66,7 +66,7 @@ function UserPhotos() {
 				<Card key={photo._id} sx={{ mb: 4, boxShadow: 3 }}>
 					<CardMedia
 						component="img"
-						image={require(`../../images/${photo.file_name}`)}
+						image={`${API_BASE_URL}/images/${encodeURIComponent(photo.file_name)}`}
 						alt="User's photo"
 						sx={{
 							width: "100%",
