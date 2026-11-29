@@ -10,8 +10,8 @@ export function resolveApiBaseUrl(
 ) {
 	const isLocalHost = ["localhost", "127.0.0.1"].includes(hostname);
 	const defaultApiBaseUrl = isLocalHost
-		? "https://photo-sharing-backend-jo3g.onrender.com"
-		: "http://localhost:8081";
+		? "http://localhost:8081"
+		: "https://photo-sharing-backend-jo3g.onrender.com";
 
 	return (configuredApiBaseUrl || defaultApiBaseUrl).replace(/\/+$/, "");
 }
