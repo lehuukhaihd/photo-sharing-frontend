@@ -67,13 +67,22 @@ function UserList() {
 									{item.first_name} {item.last_name}
 								</Link>
 								<Box className="user-list-counts">
-									<span
-										className="user-count-bubble user-count-bubble--photos"
-										aria-label={`${item.photo_count || 0} photos`}
-										title={`${item.photo_count || 0} photos`}
-									>
-										{item.photo_count || 0}
-									</span>
+									<Box className="user-count-item">
+										<span
+											className="user-count-bubble user-count-bubble--photos"
+											aria-label={`${item.photo_count || 0} photos`}
+											title={`${item.photo_count || 0} photos`}
+										>
+											{item.photo_count || 0}
+										</span>
+										<Typography
+											className="user-count-label"
+											variant="caption"
+											component="span"
+										>
+											Photos
+										</Typography>
+									</Box>
 									<Link
 										className="user-count-link"
 										to={`/comments/${item._id}`}
@@ -88,6 +97,13 @@ function UserList() {
 										>
 											{item.comment_count || 0}
 										</span>
+										<Typography
+											className="user-count-label"
+											variant="caption"
+											component="span"
+										>
+											Comments
+										</Typography>
 									</Link>
 								</Box>
 							</Box>

@@ -79,6 +79,8 @@ test("shows user photo and authored-comment counts in the sidebar", async () => 
 		screen.getByRole("link", { name: "View comments by Ellen Ripley" }),
 	).toHaveAttribute("href", "/comments/user-1");
 	expect(screen.getByLabelText("2 photos")).toBeInTheDocument();
+	expect(screen.getByText("Photos")).toBeInTheDocument();
+	expect(screen.getByText("Comments")).toBeInTheDocument();
 	expect(screen.getByText("2")).toBeInTheDocument();
 	expect(screen.getByText("3")).toBeInTheDocument();
 });
