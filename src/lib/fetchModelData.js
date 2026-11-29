@@ -13,7 +13,11 @@ export function resolveApiBaseUrl(
 		? "http://localhost:8081"
 		: "https://photo-sharing-backend-jo3g.onrender.com";
 
-	return (configuredApiBaseUrl || defaultApiBaseUrl).replace(/\/+$/, "");
+	const apiBaseUrl = isLocalHost
+		? configuredApiBaseUrl || defaultApiBaseUrl
+		: defaultApiBaseUrl;
+
+	return apiBaseUrl.replace(/\/+$/, "");
 }
 
 export const API_BASE_URL = resolveApiBaseUrl(

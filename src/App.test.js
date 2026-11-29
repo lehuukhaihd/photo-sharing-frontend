@@ -30,10 +30,16 @@ test.each([
 	expect(resolveApiBaseUrl(hostname)).toBe(expectedUrl);
 });
 
-test("uses an explicitly configured API base URL", () => {
+test("uses a configured API base URL for local development", () => {
 	expect(
-		resolveApiBaseUrl("photo-sharing.stackblitz.io", "https://api.example.com/"),
-	).toBe("https://api.example.com");
+		resolveApiBaseUrl("localhost", "http://127.0.0.1:8081/"),
+	).toBe("http://127.0.0.1:8081");
+});
+
+test("uses Render outside localhost even if an env override points to localhost", () => {
+	expect(
+		resolveApiBaseUrl("photo-sharing.stackblitz.io", "http://localhost:8081"),
+	).toBe("https://photo-sharing-backend-jo3g.onrender.com");
 });
 
 test("shows user photo and authored-comment counts in the sidebar", async () => {
