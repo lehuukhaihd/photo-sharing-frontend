@@ -1,8 +1,120 @@
-import { render, screen } from '@testing-library/react';
-import App from './App';
+import { render, screen } from "@testing-library/react";
+import { MemoryRouter, Route, Routes } from "react-router-dom";
+import TopBar from "./components/TopBar";
+import UserComments from "./components/UserComments";
+import UserList from "./components/UserList";
 
-test('renders learn react link', () => {
-  render(<App />);
-  const linkElement = screen.getByText(/learn react/i);
-  expect(linkElement).toBeInTheDocument();
+const originalFetch = global.fetch;
+
+function responseFor(data) {
+	return {
+		ok: true,
+		json: async () => data,
+	};
+}
+
+beforeEach(() => {
+	global.fetch = jest.fn();
+});
+
+afterEach(() => {
+	global.fetch = originalFetch;
+});
+
+test("shows user photo and authored-comment counts in the sidebar", async () => {
+	global.fetch.mockResolvedValue(
+		responseFor([
+			{
+				_id: "user-1",
+				first_name: "Ellen",
+				last_name: "Ripley",
+				photo_count: 2,
+				comment_count: 3,
+			},
+		]),
+	);
+
+	render(
+		<MemoryRouter>
+			<UserList />
+		</MemoryRouter>,
+	);
+
+	expect(await screen.findByRole("link", { name: "Ellen Ripley" })).toHaveAttribute(
+		"href",
+		"/users/user-1",
+	);
+	expect(
+		screen.getByRole("link", { name: "View comments by Ellen Ripley" }),
+	).toHaveAttribute("href", "/comments/user-1");
+	expect(screen.getByText("2")).toBeInTheDocument();
+	expect(screen.getByText("3")).toBeInTheDocument();
+});
+
+test("shows authored comments with links to their photo detail", async () => {
+	global.fetch.mockResolvedValue(
+		responseFor([
+			{
+				_id: "comment-1",
+				comment: "A comment on this photo",
+				date_time: "2020-01-01T00:00:00.000Z",
+				photo_id: "photo-1",
+				photo_user_id: "owner-1",
+				file_name: "photo.jpg",
+			},
+		]),
+	);
+
+	render(
+		<MemoryRouter initialEntries={["/comments/user-1"]}>
+			<Routes>
+				<Route path="/comments/:userId" element={<UserComments />} />
+			</Routes>
+		</MemoryRouter>,
+	);
+
+	expect(await screen.findByText("A comment on this photo")).toBeInTheDocument();
+	expect(
+		screen.getByRole("link", { name: /A comment on this photo/ }),
+	).toHaveAttribute("href", "/photos/owner-1/photo-1");
+	expect(screen.getByRole("img", { name: "Photo with this comment" })).toHaveAttribute(
+		"src",
+		expect.stringContaining("/images/photo.jpg"),
+	);
+});
+
+test("shows the viewed user name in the top bar", async () => {
+	global.fetch.mockResolvedValue(
+		responseFor({
+			_id: "user-1",
+			first_name: "Ellen",
+			last_name: "Ripley",
+		}),
+	);
+
+	render(
+		<MemoryRouter initialEntries={["/users/user-1"]}>
+			<TopBar />
+		</MemoryRouter>,
+	);
+
+	expect(await screen.findByText("Ellen Ripley")).toBeInTheDocument();
+});
+
+test("shows the viewed photo context in the top bar", async () => {
+	global.fetch.mockResolvedValue(
+		responseFor({
+			_id: "user-1",
+			first_name: "Ellen",
+			last_name: "Ripley",
+		}),
+	);
+
+	render(
+		<MemoryRouter initialEntries={["/photos/user-1/photo-1"]}>
+			<TopBar />
+		</MemoryRouter>,
+	);
+
+	expect(await screen.findByText("Photo of Ellen Ripley")).toBeInTheDocument();
 });

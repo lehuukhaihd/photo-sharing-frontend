@@ -1,9 +1,10 @@
 import React, { useEffect, useState } from "react";
 import {
+	Badge,
+	Box,
 	Divider,
 	List,
 	ListItem,
-	ListItemText,
 	Typography,
 	CircularProgress,
 } from "@mui/material";
@@ -57,8 +58,41 @@ function UserList() {
 			<List component="nav">
 				{users.map((item) => (
 					<React.Fragment key={item._id}>
-						<ListItem component={Link} to={`/users/${item._id}`}>
-							<ListItemText primary={`${item.first_name} ${item.last_name}`} />
+						<ListItem>
+							<Box
+								sx={{
+									display: "flex",
+									alignItems: "center",
+									justifyContent: "space-between",
+									width: "100%",
+									gap: 1,
+								}}
+							>
+								<Link to={`/users/${item._id}`}>
+									{item.first_name} {item.last_name}
+								</Link>
+								<Box sx={{ display: "flex", gap: 2, pr: 1 }}>
+									<Badge
+										badgeContent={item.photo_count || 0}
+										color="success"
+										showZero
+									>
+										<Typography variant="caption">Photos</Typography>
+									</Badge>
+									<Link
+										to={`/comments/${item._id}`}
+										aria-label={`View comments by ${item.first_name} ${item.last_name}`}
+									>
+										<Badge
+											badgeContent={item.comment_count || 0}
+											color="error"
+											showZero
+										>
+											<Typography variant="caption">Comments</Typography>
+										</Badge>
+									</Link>
+								</Box>
+							</Box>
 						</ListItem>
 						<Divider />
 					</React.Fragment>

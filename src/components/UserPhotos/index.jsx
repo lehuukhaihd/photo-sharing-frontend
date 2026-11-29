@@ -15,7 +15,7 @@ import {
 import fetchModel, { API_BASE_URL } from "../../lib/fetchModelData";
 
 function UserPhotos() {
-	const { userId } = useParams();
+	const { userId, photoId } = useParams();
 
 	const [photos, setPhotos] = useState([]);
 	const [loading, setLoading] = useState(true);
@@ -54,15 +54,21 @@ function UserPhotos() {
 			</Typography>
 		);
 
-	if (!photos || photos.length === 0) {
+	const visiblePhotos = photoId
+		? photos.filter((photo) => photo._id === photoId)
+		: photos;
+
+	if (!visiblePhotos || visiblePhotos.length === 0) {
 		return (
-			<Typography sx={{ p: 3 }}>No photos found for this user.</Typography>
+			<Typography sx={{ p: 3 }}>
+				{photoId ? "Photo not found for this user." : "No photos found for this user."}
+			</Typography>
 		);
 	}
 
 	return (
 		<Box sx={{ p: 2 }}>
-			{photos.map((photo) => (
+			{visiblePhotos.map((photo) => (
 				<Card key={photo._id} sx={{ mb: 4, boxShadow: 3 }}>
 					<CardMedia
 						component="img"

@@ -7,13 +7,18 @@ import "./styles.css";
 
 function TopBar() {
 	const location = useLocation();
-	const [, routeType, userId] = location.pathname.split("/");
+	const [, routeType, userId, photoId] = location.pathname.split("/");
 	const [user, setUser] = useState(null);
 	const [loading, setLoading] = useState(false);
 	const [error, setError] = useState("");
 
 	useEffect(() => {
-		if (!userId || (routeType !== "users" && routeType !== "photos")) {
+		if (
+			!userId ||
+			(routeType !== "users" &&
+				routeType !== "photos" &&
+				routeType !== "comments")
+		) {
 			setUser(null);
 			setLoading(false);
 			setError("");
@@ -45,10 +50,14 @@ function TopBar() {
 
 	let contextText = "";
 	if (user) {
-		contextText =
-			routeType === "photos"
-				? `Photos of ${user.first_name} ${user.last_name}`
-				: `${user.first_name} ${user.last_name}`;
+		const name = `${user.first_name} ${user.last_name}`;
+		if (routeType === "photos") {
+			contextText = photoId ? `Photo of ${name}` : `Photos of ${name}`;
+		} else if (routeType === "comments") {
+			contextText = `Comments by ${name}`;
+		} else {
+			contextText = name;
+		}
 	} else if (loading) {
 		contextText = "Loading user...";
 	} else if (error) {

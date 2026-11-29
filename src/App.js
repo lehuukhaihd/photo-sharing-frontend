@@ -8,6 +8,7 @@ import TopBar from "./components/TopBar";
 import UserDetail from "./components/UserDetail";
 import UserList from "./components/UserList";
 import UserPhotos from "./components/UserPhotos";
+import UserComments from "./components/UserComments";
 
 const App = (props) => {
 	return (
@@ -27,7 +28,15 @@ const App = (props) => {
 						<Paper className="main-grid-item">
 							<Routes>
 								<Route path="/users/:userId" element={<UserDetail />} />
+								<Route
+									path="/photos/:userId/:photoId"
+									element={<UserPhotos />}
+								/>
 								<Route path="/photos/:userId" element={<UserPhotos />} />
+								<Route
+									path="/comments/:userId"
+									element={<UserComments />}
+								/>
 								<Route path="/users" element={<UserList />} />
 							</Routes>
 						</Paper>
