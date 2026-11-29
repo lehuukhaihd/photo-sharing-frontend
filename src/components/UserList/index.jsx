@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from "react";
 import {
-	Badge,
 	Box,
 	Divider,
 	List,
@@ -59,37 +58,36 @@ function UserList() {
 				{users.map((item) => (
 					<React.Fragment key={item._id}>
 						<ListItem>
-							<Box
-								sx={{
-									display: "flex",
-									alignItems: "center",
-									justifyContent: "space-between",
-									width: "100%",
-									gap: 1,
-								}}
-							>
-								<Link to={`/users/${item._id}`}>
+							<Box className="user-list-row">
+								<Link
+									className="user-list-name"
+									to={`/users/${item._id}`}
+									title={`${item.first_name} ${item.last_name}`}
+								>
 									{item.first_name} {item.last_name}
 								</Link>
-								<Box sx={{ display: "flex", gap: 2, pr: 1 }}>
-									<Badge
-										badgeContent={item.photo_count || 0}
-										color="success"
-										showZero
+								<Box className="user-list-counts">
+									<span
+										className="user-count-bubble user-count-bubble--photos"
+										aria-label={`${item.photo_count || 0} photos`}
+										title={`${item.photo_count || 0} photos`}
 									>
-										<Typography variant="caption">Photos</Typography>
-									</Badge>
+										{item.photo_count || 0}
+									</span>
 									<Link
+										className="user-count-link"
 										to={`/comments/${item._id}`}
 										aria-label={`View comments by ${item.first_name} ${item.last_name}`}
+										title={`${item.comment_count || 0} comments by ${
+											item.first_name
+										} ${item.last_name}`}
 									>
-										<Badge
-											badgeContent={item.comment_count || 0}
-											color="error"
-											showZero
+										<span
+											className="user-count-bubble user-count-bubble--comments"
+											aria-hidden="true"
 										>
-											<Typography variant="caption">Comments</Typography>
-										</Badge>
+											{item.comment_count || 0}
+										</span>
 									</Link>
 								</Box>
 							</Box>
