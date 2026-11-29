@@ -1,5 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
+import App from "./App";
 import TopBar from "./components/TopBar";
 import UserComments from "./components/UserComments";
 import UserList from "./components/UserList";
@@ -20,6 +21,15 @@ beforeEach(() => {
 
 afterEach(() => {
 	global.fetch = originalFetch;
+});
+
+test("redirects the preview root to the users view", async () => {
+	global.fetch.mockResolvedValue(responseFor([]));
+
+	render(<App />);
+
+	expect(await screen.findAllByText("Users")).toHaveLength(2);
+	expect(window.location.pathname).toBe("/users");
 });
 
 test.each([
